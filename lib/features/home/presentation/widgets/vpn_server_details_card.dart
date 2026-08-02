@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import '../../data/models/vpn_server_model.dart';
+import 'package:vpn/features/vpn_list/data/models/vpn_server_model.dart';
 
 class VpnServerDetailsCard extends StatelessWidget {
   const VpnServerDetailsCard({super.key, required this.server});
@@ -113,47 +112,6 @@ class _Detail extends StatelessWidget {
           style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
         ),
       ],
-    );
-  }
-}
-
-class _StatusDot extends StatelessWidget {
-  const _StatusDot({required this.ping});
-
-  final int? ping;
-
-  @override
-  Widget build(BuildContext context) {
-    final responsive = ping != null && ping! < 300;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-      decoration: BoxDecoration(
-        color: (responsive ? Colors.greenAccent : Colors.orangeAccent)
-            .withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 7,
-            height: 7,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: responsive ? Colors.greenAccent : Colors.orangeAccent,
-            ),
-          ),
-          const SizedBox(width: 5),
-          Text(
-            responsive ? 'Online' : 'Unknown',
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: responsive ? Colors.greenAccent : Colors.orangeAccent,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

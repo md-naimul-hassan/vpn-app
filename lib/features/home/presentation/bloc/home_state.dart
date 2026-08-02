@@ -1,27 +1,20 @@
 import 'package:equatable/equatable.dart';
 import 'package:openvpn_flutter/openvpn_flutter.dart';
+import 'package:vpn/features/vpn_list/data/models/vpn_server_model.dart';
 
-import '../../data/models/vpn_server_model.dart';
-
-class VpnState extends Equatable {
-  const VpnState({
-    this.servers = const [],
+class HomeState extends Equatable {
+  const HomeState({
     this.selectedServer,
     this.stage = VPNStage.disconnected,
     this.status,
-    this.loadingServers = false,
-    this.loadError,
     this.acceptedPublicRelayRisk = false,
     this.userMessage,
     this.requiresRiskConfirmation = false,
   });
 
-  final List<VpnServer> servers;
   final VpnServer? selectedServer;
   final VPNStage stage;
   final VpnStatus? status;
-  final bool loadingServers;
-  final String? loadError;
   final bool acceptedPublicRelayRisk;
   final String? userMessage;
   final bool requiresRiskConfirmation;
@@ -52,30 +45,23 @@ class VpnState extends Equatable {
     _ => 'Connecting…',
   };
 
-  VpnState copyWith({
-    List<VpnServer>? servers,
+  HomeState copyWith({
     VpnServer? selectedServer,
     bool clearSelectedServer = false,
     VPNStage? stage,
     VpnStatus? status,
     bool clearStatus = false,
-    bool? loadingServers,
-    String? loadError,
-    bool clearLoadError = false,
     bool? acceptedPublicRelayRisk,
     String? userMessage,
     bool clearUserMessage = false,
     bool? requiresRiskConfirmation,
   }) {
-    return VpnState(
-      servers: servers ?? this.servers,
+    return HomeState(
       selectedServer: clearSelectedServer
           ? null
           : selectedServer ?? this.selectedServer,
       stage: stage ?? this.stage,
       status: clearStatus ? null : status ?? this.status,
-      loadingServers: loadingServers ?? this.loadingServers,
-      loadError: clearLoadError ? null : loadError ?? this.loadError,
       acceptedPublicRelayRisk:
           acceptedPublicRelayRisk ?? this.acceptedPublicRelayRisk,
       userMessage: clearUserMessage ? null : userMessage ?? this.userMessage,
@@ -86,12 +72,9 @@ class VpnState extends Equatable {
 
   @override
   List<Object?> get props => [
-    servers,
     selectedServer,
     stage,
     status,
-    loadingServers,
-    loadError,
     acceptedPublicRelayRisk,
     userMessage,
     requiresRiskConfirmation,
